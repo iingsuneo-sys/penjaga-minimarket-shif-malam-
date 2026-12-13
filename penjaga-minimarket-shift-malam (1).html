@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#07090e">
+<title>SHIFT MALAM MINIMARKET — 24 JAM</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eMTAivsqI7CVkcARUxcknIVtFwqOB3gG4G8MwLtY6_fv066iu_3NQG3r6T4QnMqn4_Ux63Xb4VnPKeEmbs1L6h4W-xWNM1b2PoOsG6hQT2cqZykKVLk2WId5YXr6MnsmcErTCCZRQEfKFsNOc2_6vRiA30tC4liOxEk1F_aHgjsCEhwmF8F4q_lwGMZwxehaTTerD8UNgPtzp-J0FW63l-Ka0JsAcyu0l1-_AC0YSAC8TkbY5g0kSZG5RoFwnMYQCm7WmIlKhIsaw6nGnbbDruCJjpqRW9rcVlTuBq9t6vOXoJ7QCMY7Zh8kOa4yfCgJSS9B_7F4shWbPTFZ9FmbhjmauIbOPsfMXFp1iCNkVK4" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMk16a3laVEl5T0dWa05XWmtZVEJpTURBd05qWXhaakk1TTJRNU1qaG1aREE0WlRFNU1tSmtPREl5TVRNM09XTVNDeElIRVBtbzNhZm1HQmdCJmZpbGVuYW1lPXBlbmphZ2EtbWluaW1hcmtldC1zaGlmdC1tYWxhbS5odG1sJm9waT0xMDMxMzUwNTA"/><style>
+:root{--cream:#e2e8f0;--coral:#d93838;--deep:#0c111a;--gold:#6ee7b7;--lav:#8b9bb4;--warn:#f59e0b;--blood:#991b1b}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'VT323',monospace;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;background:#040609;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#cv{image-rendering:pixelated;image-rendering:crisp-edges;background:#070a10}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 48%,rgba(2,4,8,.86));z-index:6}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(10,15,24,.94);border:1.5px solid rgba(110,231,183,.35);color:var(--cream);padding:2px 10px;border-radius:8px;font-size:19px;line-height:1.15}
+.chip.danger{border-color:var(--coral);color:#ff8a8a;animation:pulseRed 0.9s infinite alternate}
+@keyframes pulseRed{from{box-shadow:0 0 2px rgba(217,56,56,.2)}to{box-shadow:0 0 12px rgba(217,56,56,.7)}}
+#hud{position:fixed;top:10px;left:10px;display:flex;gap:6px;z-index:10;pointer-events:none;flex-wrap:wrap;max-width:60vw}
+#stat{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:10;pointer-events:none;flex-direction:column;align-items:flex-end}
+.pips{display:flex;gap:3px;align-items:center}
+.pip{width:7px;height:11px;border-radius:2px;background:rgba(226,232,240,.12);border:1px solid rgba(226,232,240,.25)}
+.pip.on{background:var(--gold);border-color:var(--gold)}
+#hotbar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:12;max-width:74vw;overflow-x:auto;padding:4px;scrollbar-width:none}
+#hotbar::-webkit-scrollbar{display:none}
+.slot{min-width:52px;padding:3px 9px;background:rgba(10,15,24,.94);border:1.5px solid rgba(110,231,183,.35);border-radius:7px;color:var(--cream);font-size:17px;text-align:center;line-height:1.05;cursor:pointer;white-space:nowrap}
+.slot small{display:block;font-size:13px;color:var(--lav)}
+.slot.sel{border-color:var(--gold);background:rgba(20,50,42,.95)}
+#joy{position:fixed;left:18px;bottom:18px;width:124px;height:124px;border-radius:50%;background:rgba(226,232,240,.06);border:2px solid rgba(226,232,240,.2);z-index:20;display:none}
+#knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:rgba(110,231,183,.45)}
+#abtn{position:fixed;right:16px;bottom:88px;width:88px;height:88px;border-radius:50%;border:2px solid rgba(226,232,240,.5);background:rgba(185,35,35,.9);color:#fff;font-size:18px;z-index:20;display:none;justify-content:center;align-items:center;text-align:center;line-height:1.05;padding:8px;cursor:pointer}
+#sbtns{position:fixed;right:16px;bottom:14px;display:flex;flex-direction:column;gap:7px;z-index:20}
+.sbtn{min-width:68px;height:36px;padding:0 9px;border-radius:8px;border:1.5px solid rgba(110,231,183,.4);background:rgba(10,15,24,.95);color:var(--cream);font-size:16px;cursor:pointer}
+.sbtn.on{border-color:var(--coral);background:rgba(130,24,24,.92);color:#ffcccc}
+#btnFlash{display:none}
+#hint{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);font-size:21px;color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.9);z-index:11;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;top:54px;left:50%;transform:translateX(-50%);max-width:86vw;background:rgba(8,12,20,.97);border:1.5px solid var(--gold);color:var(--cream);padding:6px 14px;border-radius:8px;font-size:20px;z-index:30;display:none;text-align:center;line-height:1.15}
+#dlg{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);width:min(560px,88vw);background:rgba(8,12,20,.98);border:2px solid var(--coral);border-radius:10px;padding:10px 14px;z-index:40;display:none;cursor:pointer}
+#dlgName{color:var(--gold);font-size:21px;border-bottom:1px solid rgba(110,231,183,.3);margin-bottom:4px;padding-bottom:2px}
+#dlgText{color:var(--cream);font-size:22px;line-height:1.18}
+#dlgNext{text-align:right;color:var(--coral);font-size:17px;margin-top:4px}
+.ovl{position:fixed;inset:0;background:rgba(3,5,10,.9);display:none;z-index:60;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.panelbox{background:var(--deep);border:2px solid #2d5a4c;border-radius:12px;width:min(660px,94vw);max-height:84vh;display:flex;flex-direction:column;color:var(--cream)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1.5px solid rgba(110,231,183,.28);font-size:24px;color:var(--gold)}
+.pbody{padding:10px 14px;overflow-y:auto;font-size:19px;line-height:1.25}
+.jitem{padding:7px 10px;border:1.5px solid rgba(110,231,183,.28);border-radius:8px;margin-bottom:6px;cursor:pointer;background:rgba(16,24,36,.7)}
+.jitem.unread{border-color:var(--coral)}
+.jitem .jt{color:var(--gold);font-size:21px}
+.jitem .jd{color:var(--lav);font-size:17px}
+.tabs{display:flex;gap:4px;padding:6px 14px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:76px;text-align:center;padding:5px 4px;border:1.5px solid rgba(110,231,183,.3);border-radius:7px 7px 0 0;cursor:pointer;font-size:18px;color:var(--lav)}
+.tab.on{background:rgba(45,90,76,.35);color:var(--cream);border-color:var(--gold)}
+.rule-paper{background:#dfd3a8;color:#181510;padding:12px;border-radius:6px;border:2px solid #8a7952;font-size:19px;line-height:1.25}
+.choice-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cbtn{flex:1;min-width:130px;padding:8px;background:#162436;border:1.5px solid var(--gold);color:var(--cream);border-radius:8px;font-size:19px;cursor:pointer}
+.cbtn.danger{border-color:var(--coral);background:#3a1216;color:#ffb4b4}
+
+/* OVERLAY JUMPSCARE FULLSCREEN */
+#jsOverlay{position:fixed;inset:0;z-index:99;display:none;background:#000;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+#jsCanvas{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#jsSub{position:fixed;bottom:14%;left:50%;transform:translateX(-50%);color:#ff2a2a;font-size:min(42px,8vw);text-shadow:0 0 18px #ff0000,0 3px 0 #000;letter-spacing:2px;text-align:center;white-space:nowrap;animation:shakeTxt 0.08s infinite}
+@keyframes shakeTxt{0%{transform:translate(-51%,-1px)}50%{transform:translate(-49%,2px)}100%{transform:translate(-50%,-2px)}}
+
+#title{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(4,7,12,.55),rgba(4,7,12,.92));text-align:center;padding:16px}
+#title h1{font-size:min(60px,11vw);color:var(--cream);text-shadow:0 0 24px rgba(110,231,183,.35),0 5px 0 #132a24;line-height:.92;letter-spacing:2px}
+#title h1 span{color:var(--coral)}
+#title p{color:var(--lav);font-size:22px;margin:8px 0 16px}
+.tbtn{width:min(300px,80vw);padding:11px;background:#991b1b;border:1.5px solid #ef4444;border-radius:10px;color:#fff;font-size:24px;margin:5px;cursor:pointer;box-shadow:0 3px 0 #450a0a}
+.tbtn:active{transform:translateY(2px);box-shadow:none}
+.tbtn.dark{background:rgba(10,15,24,.94);border:1.5px solid rgba(110,231,183,.4);box-shadow:0 3px 0 #05080d}
+#title .foot{font-size:17px;opacity:.88;margin-top:14px;color:var(--lav);max-width:460px}
+#daycard{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(4,6,11,.95);color:var(--cream);text-align:center;padding:20px}
+#daycard h2{font-size:46px;color:var(--gold);text-shadow:0 0 18px rgba(110,231,183,.35)}
+#daycard p{font-size:23px;margin-top:8px;color:var(--lav);max-width:520px}
+#ending{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;background:#030508;color:var(--cream);text-align:center;padding:24px}
+#ending h2{font-size:44px;color:var(--coral);margin-bottom:12px}
+#ending p{font-size:23px;line-height:1.35;max-width:580px;color:var(--cream);margin-bottom:18px}
+@media(min-width:780px){#joy,#abtn{display:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="cv" width="480" height="270"></canvas></div>
+<div id="vig"></div>
+<div id="hud">
+  <div class="chip" id="dayChip">Malam 1</div>
+  <div class="chip" id="timeChip">22:00</div>
+  <div class="chip" id="wxChip">Hujan Gerimis</div>
+  <div class="chip" id="taskChip">Tugas: Rapikan Rak & Kasir</div>
+</div>
+<div id="stat">
+  <div class="chip">BAT SENTER <span class="pips" id="batPips"></span></div>
+  <div class="chip" id="bpmChip">Detak Jantung: 72 BPM</div>
+  <div class="chip" id="anomChip">Anomali Toko: 0</div>
+</div>
+<div id="hint"></div>
+<div id="hotbar"></div>
+<div id="joy"><div id="knob"></div></div>
+<button id="abtn">Periksa</button>
+<div id="sbtns">
+  <button class="sbtn" id="btnFlash">Senter: ON</button>
+  <button class="sbtn" id="btnRadio">Speaker: ON</button>
+  <button class="sbtn" id="btnJournal">SOP & CCTV</button>
+  <button class="sbtn" id="btnMute">Suara: ON</button>
+</div>
+<div id="toast"></div>
+<div id="dlg"><div id="dlgName"></div><div id="dlgText"></div><div id="dlgNext">Ketuk / [E] untuk lanjut</div></div>
+
+<div class="ovl" id="journal"><div class="panelbox">
+  <div class="phead"><span>Buku SOP Shift Malam — INDOMART UJUNG JALAN</span><button class="sbtn" id="jClose">Tutup</button></div>
+  <div class="tabs">
+    <div class="tab on" id="tabA">8 Aturan Shift</div>
+    <div class="tab" id="tabB">Monitor CCTV</div>
+    <div class="tab" id="tabC">Catatan Kasir Lama</div>
+    <div class="tab" id="tabD">Status Toko</div>
+  </div>
+  <div class="pbody" id="jBody"></div>
+</div></div>
+
+<div class="ovl" id="modalBox"><div class="panelbox">
+  <div class="phead"><span id="mbTitle">Interaksi</span><button class="sbtn" id="mbClose">Tutup</button></div>
+  <div class="pbody" id="mbBody"></div>
+</div></div>
+
+<div class="ovl" id="help"><div class="panelbox">
+  <div class="phead"><span>Panduan Kasir Shift Malam</span><button class="sbtn" id="hClose">Tutup</button></div>
+  <div class="pbody" id="hBody"></div>
+</div></div>
+
+<!-- LAYAR JUMPSCARE -->
+<div id="jsOverlay">
+  <canvas id="jsCanvas" width="240" height="135"></canvas>
+  <div id="jsSub">JANGAN MENOLEH!</div>
+</div>
+
+<div id="daycard"><h2 id="dcTitle">Malam 1</h2><p id="dcSub"></p></div>
+<div id="ending"><h2 id="endTitle"></h2><p id="endText"></p><button class="tbtn" onclick="location.reload()">Mulai Shift Baru</button></div>
+
+<div id="title">
+  <h1>PENJAGA MINIMARKET<br><span>SHIFT MALAM 24 JAM</span></h1>
+  <p>Cabang Pinggir Hutan — Jam 22:00 s/d 06:00</p>
+  <button class="tbtn" id="btnStart">Mulai Shift Malam</button>
+  <button class="tbtn dark" id="btnHelp">Baca SOP & Peringatan</button>
+  <div class="foot">⚠️ Peringatan: Game ini berisi JUMPSCARE mendadak, efek kedipan lampu neon, dan suara jantung berdebar keras.</div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const TILE=16, GW=34, GH=26, VW=480, VH=270, WW=GW*TILE, WH=GH*TILE;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dst=(x1,y1,x2,y2)=>Math.hypot(x2-x1,y2-y1);
+
+/* ================= PALET WARNA MINIMARKET MALAM ================= */
+const C={
+  asphalt:'#12161f', roadLine:'#475569', curb:'#334155',
+  tile1:'#1e293b', tile2:'#263347', tileBlood:'#3f151b',
+  wall:'#0f172a', wallTop:'#1e293b', glass:'#1e3a5f', glassDark:'#09111e',
+  shelf:'#334155', shelfHi:'#475569',
+  fridge:'#1d4ed8', fridgeGlow:'#60a5fa', fridgeDead:'#172033',
+  counter:'#065f46', counterTop:'#10b981',
+  out:'#05070a', skin:'#d6c7b8', vest:'#047857', vestHi:'#10b981', pants:'#0f172a', hair:'#111827',
+  white:'#f1f5f9', red:'#ef4444', gold:'#6ee7b7'
+};
+
+/* ================= ITEM & ANOMALI MINIMARKET ================= */
+const IT={
+  baterai:{n:'Baterai AA',t:'bat',v:4,d:'Isi ulang +4 daya senter kasir'},
+  kopi:{n:'Kopi Kaleng Dingin',t:'calm',v:25,d:'Menenangkan detak jantung (-25 BPM)'},
+  kardus:{n:'Kardus Stok Mie',t:'restock',d:'Gunakan untuk mengisi rak kosong'},
+  pel:{n:'Kain Pel',t:'clean',d:'Bersihkan jejak kaki basah / bercak aneh'},
+  jimat_garam:{n:'Garam Dapur Kasar',t:'ward',d:'Taburkan di pintu masuk untuk menahan entitas 1x'}
+};
+
+const EIGHT_RULES=[
+  {n:1,t:'Pintu Otomatis "Ting-Tong" Berbunyi Tanpa Ada Orang.',d:'Segera cek depan pintu. Jika pintu terbuka sendiri tanpa angin, JANGAN lihat ke arah parkiran gelap. Langsung kunci manual dari meja kasir.'},
+  {n:2,t:'Pelanggan Berjaket Hoodie Hitam Yang Membeli Susu Basi.',d:'Layani seperti biasa tanpa menatap matanya. Jika dia bertanya "Jam berapa sekarang?", jawab "Jam 12 lewat" berapapun jam di layar.'},
+  {n:3,t:'Lampu Neon Lorong 3 Berkedip Merah.',d:'Jangan lewat lorong 3! Matikan saklar panel listrik di ruang gudang belakang selama 5 detik lalu nyalakan lagi.'},
+  {n:4,t:'Kulkas Minuman (Chiller) Tiba-Tiba Mati & Berembun Darah.',d:'Jika ada bayangan wajah di balik kaca kulkas, JANGAN buka pintu kulkasnya! Lap embunnya dari luar atau biarkan sampai jam 03:00 lewat.'},
+  {n:5,t:'Suara Musik Radio Toko Berubah Jadi Tangisan Pelan.',d:'Segera matikan Speaker Toko di tombol kanan bawah sebelum tangisannya berhenti!'},
+  {n:6,t:'Gudang Belakang Mengetuk Dari Dalam.',d:'Kamu bekerja SENDIRIAN shift malam ini. Tidak ada rekan kerja di gudang. Jangan pernah buka pintu gudang saat diketuk!'},
+  {n:7,t:'Jam 03:00 Pagi — Pelanggan Bermuka Pucat Tanpa Bayangan.',d:'Dia akan berdiri diam di depan kasir. Scan barangnya dengan cepat, jangan biarkan detak jantungmu menembus 160 BPM.'},
+  {n:8,t:'Jika Semua Lampu Toko Padam Total...',d:'Nyalakan Sentermu, jongkok/diam di balik meja kasir, dan JANGAN berlari sampai listrik menyala kembali!'}
+];
+
+const OLD_NOTES=[
+  {id:'n1',nama:'Struk Kasir Tanggal 13-11-2024',teks:['Struk belanja tercetak sendiri jam 03:14 pagi:','1x Pisau Cutter ... Rp 0','1x Tali Tambang ... Rp 0','1x NAMAMU ... Rp 0']},
+  {id:'n2',nama:'Catatan Shift Sebelumnya (Rizky)',teks:['"Hari ke-3 aku jaga sendirian. Pintu otomatis bunyi ting-tong terus tiap 10 menit, tapi di CCTV parkiran kosong melompong."']},
+  {id:'n3',nama:'Pesan Di Balik Kertas Shift',teks:['"Jangan percaya kalau ada yang mengetuk pintu kaca dari luar minta tolong jam 2 pagi. Di sekitar minimarket ini tidak ada perumahan sejauh 5 kilometer."']},
+  {id:'n4',nama:'Rekaman CCTV Rusak (03:03 AM)',teks:['"Di rekaman kamera 2, terlihat kasir sebelumnya berdiri kaku menghadap rak mie selama 4 jam tanpa berkedip, sementara di belakangnya ada sosok tinggi merangkak di plafon."']},
+  {id:'n5',nama:'Surat Pengunduran Diri Basah',teks:['"Aku keluar. Gaji UMR tidak sebanding dengan tatapan mata dari balik kulkas minuman tiap kali aku menunduk mengambil kembalian."']}
+];
+
+/* ================= SPRITE PIXEL ART ================= */
+function mcv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return [c,g];}
+function R(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h);}
+let SPR={};
+
+function buildCashier(dir,step){
+  const[c,g]=mcv(12,16);
+  const lo=step===1?1:0;
+  R(g,4,13,2,3-lo,C.pants); R(g,7,13,2,3+lo,C.pants);
+  R(g,3,7,6,6,C.vest); R(g,4,7,4,6,C.vestHi); // Rompi hijau minimarket
+  R(g,2,8+lo,2,4,C.skin); R(g,8,8-lo,2,4,C.skin);
+  R(g,3,2,6,5,C.skin);
+  R(g,3,1,6,2,C.hair);
+  if(dir==='down'){R(g,4,4,1,1,C.out);R(g,7,4,1,1,C.out);}
+  if(dir==='left'){R(g,4,4,1,1,C.out);}
+  if(dir==='right'){R(g,7,4,1,1,C.out);}
+  return c;
+}
+
+function buildCreepyCustomer(type){
+  const[c,g]=mcv(14,18);
+  if(type==='hoodie'){
+    R(g,4,14,2,4,'#090a0f'); R(g,8,14,2,4,'#090a0f');
+    R(g,3,6,8,8,'#11131a'); // Hoodie hitam pekat
+    R(g,3,1,8,6,'#090a0f'); // Tudung gelap
+    R(g,5,4,1,1,'#ffffff'); R(g,8,4,1,1,'#ffffff'); // Mata putih melotot
+  } else if(type==='tall'){
+    // Sosok tinggi kurus pucat
+    R(g,5,13,1,5,'#050505'); R(g,8,13,1,5,'#050505');
+    R(g,4,5,6,8,'#0a0a0c');
+    R(g,2,6,2,7,'#0a0a0c'); R(g,10,6,2,7,'#0a0a0c');
+    R(g,4,0,6,5,'#e2e8f0'); // Wajah putih pucat
+    R(g,5,2,1,1,'#000'); R(g,8,2,1,1,'#000');
+    R(g,5,4,4,1,'#991b1b'); // Mulut menyeringai lebar
+  } else {
+    // Pelanggan pucat biasa
+    R(g,4,14,2,4,'#1e293b'); R(g,8,14,2,4,'#1e293b');
+    R(g,3,7,8,7,'#475569');
+    R(g,4,2,6,5,'#cbd5e1');
+    R(g,5,4,1,1,'#ef4444'); R(g,8,4,1,1,'#ef4444');
+  }
+  return c;
+}
+
+function buildAllSprites(){
+  SPR.player={
+    down:[buildCashier('down',0),buildCashier('down',1)],
+    up:[buildCashier('up',0),buildCashier('up',1)],
+    left:[buildCashier('left',0),buildCashier('left',1)],
+    right:[buildCashier('right',0),buildCashier('right',1)]
+  };
+  SPR.cust={
+    hoodie:buildCreepyCustomer('hoodie'),
+    tall:buildCreepyCustomer('tall'),
+    pale:buildCreepyCustomer('pale')
+  };
+}
+
+/* ================= AUDIO HOROR & JUMPSCARE SCREAM (WEB AUDIO) ================= */
+const AU={ctx:null,mg:null,muted:false,nextT:0,step:0,humG:null,rainG:null,noiseBuf:null};
+function auInit(){
+  if(AU.ctx) return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    AU.ctx=new AC();
+    AU.mg=AU.ctx.createGain(); AU.mg.gain.value=AU.muted?0:0.65; AU.mg.connect(AU.ctx.destination);
+    const len=AU.ctx.sampleRate*2, buf=AU.ctx.createBuffer(1,len,AU.ctx.sampleRate), d=buf.getChannelData(0);
+    let lv=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; lv=(lv+0.02*w)/1.02; d[i]=lv*3.5; }
+    AU.noiseBuf=buf;
+    // Dengung lampu neon minimarket & kulkas
+    const hum=AU.ctx.createOscillator(), hg=AU.ctx.createGain();
+    hum.type='sawtooth'; hum.frequency.value=100; hg.gain.value=0.018;
+    const hf=AU.ctx.createBiquadFilter(); hf.type='lowpass'; hf.frequency.value=220;
+    hum.connect(hf); hf.connect(hg); hg.connect(AU.mg); hum.start();
+    AU.humG=hg;
+
+    // Suara hujan di luar kaca toko
+    const rsrc=AU.ctx.createBufferSource(); rsrc.buffer=buf; rsrc.loop=true; rsrc.playbackRate.value=1.4;
+    const rf=AU.ctx.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=900;
+    const rg=AU.ctx.createGain(); rg.gain.value=0.035;
+    rsrc.connect(rf); rf.connect(rg); rg.connect(AU.mg); rsrc.start();
+    AU.rainG=rg;
+  }catch(e){}
+}
+function tone(freq,dur,vol,type,when){
+  if(!AU.ctx||AU.muted) return;
+  const t=when||AU.ctx.currentTime;
+  const o=AU.ctx.createOscillator(), g=AU.ctx.createGain();
+  o.type=type||'sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(AU.mg); o.start(t); o.stop(t+dur+0.04);
+}
+function noiseBurst(dur,freq,vol,t){
+  if(!AU.ctx||AU.muted||!AU.noiseBuf) return;
+  const src=AU.ctx.createBufferSource(); src.buffer=AU.noiseBuf;
+  const f=AU.ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq;
+  const g=AU.ctx.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  src.connect(f); f.connect(g); g.connect(AU.mg); src.start(t); src.stop(t+dur);
+}
+function sfx(n){
+  if(!AU.ctx||AU.muted) return;
+  const t=AU.ctx.currentTime;
+  if(n==='dingdong'){
+    // Bunyi khas pintu minimarket "Ting-Tong!"
+    tone(784,0.35,0.22,'sine',t);
+    tone(659,0.55,0.22,'sine',t+0.22);
+  } else if(n==='scan'){
+    tone(1850,0.08,0.18,'square',t);
+  } else if(n==='pickup'){
+    tone(420,0.1,0.12,'triangle',t); tone(580,0.12,0.1,'triangle',t+0.07);
+  } else if(n==='knock'){
+    // Ketukan pintu gudang keras: DUK DUK DUK
+    [0,0.22,0.44].forEach(o=>{ tone(75,0.16,0.45,'sine',t+o); noiseBurst(0.12,180,0.35,t+o); });
+  } else if(n==='heartbeat'){
+    tone(58,0.14,0.32,'sine',t);
+    tone(48,0.18,0.26,'sine',t+0.16);
+  } else if(n==='flicker'){
+    noiseBurst(0.15,2400,0.25,t); tone(120,0.15,0.15,'sawtooth',t);
+  } else if(n==='jumpscare'){
+    // SUARA JUMPSCARE MENGEJUTKAN (Disonan keras + jeritan statis + sub-bass)
+    for(let i=0;i<6;i++){
+      const o=AU.ctx.createOscillator(), g=AU.ctx.createGain();
+      o.type=i%2?'sawtooth':'square';
+      o.frequency.setValueAtTime(140+i*195,t);
+      o.frequency.exponentialRampToValueAtTime(880+i*140,t+0.15);
+      o.frequency.exponentialRampToValueAtTime(65,t+1.1);
+      g.gain.setValueAtTime(0.32,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+1.15);
+      o.connect(g); g.connect(AU.mg); o.start(t); o.stop(t+1.2);
+    }
+    noiseBurst(1.1,1600,0.75,t);
+    tone(45,1.1,0.65,'sawtooth',t);
+  }
+}
+
+/* ================= DENAH MINIMARKET 24 JAM ================= */
+let W={};
+function genStore(){
+  // 0: Aspal parkiran luar, 1: Lantai keramik toko, 2: Dinding beton, 3: Kaca depan toko, 4: Pintu otomatis, 5: Lantai gudang belakang
+  const t=new Uint8Array(GW*GH);
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    if(y>=19) t[y*GW+x]=0; // Area parkiran gelap di bawah
+    else if(y===18){
+      if(x>=15 && x<=18) t[y*GW+x]=4; // Pintu geser otomatis
+      else if(x>=5 && x<=28) t[y*GW+x]=3; // Kaca etalase depan
+      else t[y*GW+x]=2;
+    }
+    else if(y>=6 && y<=17 && x>=5 && x<=28) t[y*GW+x]=1; // Area belanja utama
+    else if(y===5 && x>=5 && x<=28) t[y*GW+x]= (x===24||x===25)?1:2; // Sekat gudang belakang + pintu gudang
+    else if(y>=1 && y<=4 && x>=5 && x<=28) t[y*GW+x]=5; // Ruang Gudang & Panel Listrik
+    else t[y*GW+x]=2;
+  }
+  W.t=t;
+  W.solid=new Uint8Array(GW*GH);
+  const setS=(x0,y0,x1,y1)=>{ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++) if(x>=0&&y>=0&&x<GW&&y<GH) W.solid[y*GW+x]=1; };
+
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    const v=t[y*GW+x];
+    if(v===2||v===3) W.solid[y*GW+x]=1;
+  }
+  // Meja Kasir (kiri depan: x 7..11, y 14..16)
+  setS(7,14,10,15);
+  // Rak Snack Lorong 1 (x 14..15, y 8..14)
+  setS(14,8,15,14);
+  // Rak Minuman/Mie Lorong 2 (x 19..20, y 8..14)
+  setS(19,8,20,14);
+  // Rak Barang Lorong 3 — LORONG BERHANTU (x 24..25, y 8..14)
+  setS(24,8,25,14);
+  // Deretan Kulkas Chiller di dinding kanan (x 28, y 7..15)
+  setS(28,7,28,15);
+  // Rak Gudang & Panel Listrik (y 1)
+  setS(6,1,14,1);
+}
+function tileV(tx,ty){ if(tx<0||ty<0||tx>=GW||ty>=GH) return 2; return W.t[ty*GW+tx]; }
+function solidPt(x,y){ if(x<8||y<8||x>WW-8||y>WH-8) return true; return W.solid[Math.floor(y/TILE)*GW+Math.floor(x/TILE)]===1; }
+function solidBox(x,y){ return solidPt(x-3,y+2)||solidPt(x+3,y+2)||solidPt(x,y+2); }
+
+/* ================= SISTEM JUMPSCARE VISUAL & AUDIO ================= */
+const jsCv=$('jsCanvas'), jsCtx=jsCv.getContext('2d');
+let jsTimer=0, jsShake=0;
+
+function drawJumpscareFace(type,t){
+  const w=jsCv.width, h=jsCv.height;
+  jsCtx.fillStyle=(Math.floor(t*40)%2===0)?'#050000':'#1f0000';
+  jsCtx.fillRect(0,0,w,h);
+
+  // Noise statis acak
+  for(let i=0;i<180;i++){
+    jsCtx.fillStyle=Math.random()<0.5?'rgba(255,255,255,0.18)':'rgba(220,20,20,0.28)';
+    jsCtx.fillRect(ri(0,w),ri(0,h),ri(2,14),ri(1,3));
+  }
+
+  const ox=ri(-8,8), oy=ri(-6,6);
+  const cx=w/2+ox, cy=h/2+oy;
+
+  // Kepala tengkorak / wajah pucat mendekat drastis ke kamera
+  jsCtx.fillStyle='#dce4ee';
+  jsCtx.beginPath();
+  jsCtx.ellipse(cx,cy,46,62,0,0,Math.PI*2);
+  jsCtx.fill();
+
+  // Bayangan cekung pipi & dahi
+  jsCtx.fillStyle='#475569';
+  jsCtx.fillRect(cx-34,cy-8,12,28);
+  jsCtx.fillRect(cx+22,cy-8,12,28);
+
+  // Rongga mata hitam besar dengan titik pupil merah menyala
+  jsCtx.fillStyle='#020202';
+  jsCtx.beginPath(); jsCtx.arc(cx-18,cy-14,13,0,Math.PI*2); jsCtx.fill();
+  jsCtx.beginPath(); jsCtx.arc(cx+18,cy-14,13,0,Math.PI*2); jsCtx.fill();
+
+  jsCtx.fillStyle='#ff1e1e';
+  jsCtx.fillRect(cx-20+ri(-2,2),cy-16+ri(-2,2),5,5);
+  jsCtx.fillRect(cx+16+ri(-2,2),cy-16+ri(-2,2),5,5);
+
+  // Mulut menganga lebar tidak manusiawi dengan gigi tajam
+  jsCtx.fillStyle='#090000';
+  jsCtx.beginPath();
+  jsCtx.ellipse(cx,cy+26,24,28,0,0,Math.PI*2);
+  jsCtx.fill();
+
+  jsCtx.fillStyle='#e2e8f0';
+  for(let tx=-18;tx<=14;tx+=6){
+    jsCtx.fillRect(cx+tx,cy+2,4,8);
+    jsCtx.fillRect(cx+tx,cy+44,4,8);
+  }
+
+  // Tangan cakar di pinggir layar
+  jsCtx.fillStyle='#0f172a';
+  jsCtx.fillRect(cx-78,cy+10,32,70);
+  jsCtx.fillRect(cx+46,cy+10,32,70);
+}
+
+function triggerJumpscare(subtitle,bpmPenalty=35){
+  if(jsTimer>0) return;
+  jsTimer=1.35;
+  jsShake=1.35;
+  sfx('jumpscare');
+  $('jsSub').textContent=subtitle||'DIA DI BELAKANGMU!';
+  $('jsOverlay').style.display='flex';
+  S.bpm=Math.min(200,S.bpm+bpmPenalty);
+  uiDirty=true;
+}
+
+/* ================= STATE GAME ================= */
+let S=null, P=null, customer=null, bloodSpots=[], emptyShelves=[];
+let CAM={x:0,y:0}, CUR=null, perf=0, started=false, uiDirty=true, hbTimer=0, anomTimer=12;
+
+function newGame(){
+  S={
+    demo:false, night:1, tmin:22*60,
+    bat:8, batMax:10, flashOn:true, flashAim:0,
+    speakerOn:true, doorLocked:false,
+    powerOut:false, aisle3Red:false, fridgeHaunted:false, warehouseKnock:false, speakerCrying:false,
+    bpm:72, anomaliesSolved:0,
+    inv:{baterai:2, kopi:2, kardus:3, pel:1, jimat_garam:1},
+    notes:[], noteIdx:0,
+    paused:false, flashFx:0
+  };
+  P={x:144,y:215,dir:'down',mv:false,anim:0,run:false};
+  customer=null;
+  bloodSpots=[{x:320,y:190},{x:410,y:230}];
+  emptyShelves=[{x:232,y:170,done:false},{x:312,y:150,done:false}];
+  CAM.x=clamp(P.x-VW/2,0,WW-VW); CAM.y=clamp(P.y-VH/2,0,WH-VH);
+  uiDirty=true;
+  showDayCard();
+}
+
+function startDemo(){
+  newGame(); S.demo=true; S.paused=false;
+  $('title').style.display='flex';
+}
+
+/* ================= LOGIKA SHIFT & KEJADIAN HOROR ================= */
+function updateTime(dt){
+  if(S.demo) return;
+  const prevH=Math.floor(S.tmin/60)%24;
+  S.tmin+=dt*5.5;
+  const curH=Math.floor(S.tmin/60)%24;
+
+  // Jam 06:00 pagi — Shift Selesai!
+  if(S.tmin>=30*60){
+    triggerEnding('survive');
+    return;
+  }
+
+  if(prevH!==curH){
+    if(curH===23){
+      spawnCustomer('hoodie','Pelanggan Berjaket Hoodie');
+    }
+    if(curH===0){
+      // 00:00 — Pintu otomatis bunyi tanpa ada orang
+      sfx('dingdong');
+      toast('00:00 — "Ting-Tong!" Pintu otomatis terbuka, tapi parkiran kosong... Segera kunci dari kasir!');
+      setTimeout(()=>{
+        if(!S.doorLocked && started && !S.paused){
+          triggerJumpscare('KAMU LUPA MENGUNCI PINTU!',40);
+        }
+      },9500);
+    }
+    if(curH===1){
+      // 01:00 — Lampu Lorong 3 berkedip merah + Kulkas berembun darah
+      S.aisle3Red=true; S.fridgeHaunted=true;
+      sfx('flicker');
+      toast('01:00 — Lampu Lorong 3 berkedip merah! JANGAN lewat Lorong 3, reset panel listrik di Gudang!');
+    }
+    if(curH===2){
+      // 02:00 — Ketukan keras dari dalam gudang & speaker menangis
+      S.warehouseKnock=true; S.speakerCrying=true;
+      sfx('knock');
+      toast('02:00 — DUK! DUK! DUK! Ada yang mengetuk dari dalam Gudang! & Speaker toko menangis!');
+    }
+    if(curH===3){
+      // 03:00 — Jam Keramat: Pelanggan pucat tanpa bayangan masuk kasir
+      S.doorLocked=false;
+      spawnCustomer('tall','Sosok Tinggi Pucat (03:00 AM)');
+      toast('03:00 — Pintu terbuka paksa! Sosok pucat berdiri di depan kasir. Segera scan barangnya!');
+    }
+    if(curH===4){
+      // 04:00 — Listrik padam total!
+      S.powerOut=true;
+      sfx('flicker');
+      toast('04:00 — LISTRIK PADAM TOTAL! Nyalakan senter & diam di balik kasir, JANGAN LARI!');
+      setTimeout(()=>{ if(S){ S.powerOut=false; toast('Listrik minimarket menyala kembali.'); } },14000);
+    }
+  }
+}
+
+function spawnCustomer(type,label){
+  sfx('dingdong');
+  customer={
+    type, name:label,
+    x:264, y:275, // Mulai dari pintu masuk
+    tx:144, ty:258, // Menuju depan meja kasir
+    scanned:false, waitTimer:18
+  };
+  toast('"Ting-Tong!" '+label+' masuk ke minimarket.');
+}
+
+function updateHorrorEvents(dt){
+  if(S.demo||S.paused) return;
+
+  // Pelanggan berjalan menuju kasir
+  if(customer){
+    const d=dst(customer.x,customer.y,customer.tx,customer.ty);
+    if(d>3){
+      customer.x+=((customer.tx-customer.x)/d)*36*dt;
+      customer.y+=((customer.ty-customer.y)/d)*36*dt;
+    } else if(!customer.scanned){
+      customer.waitTimer-=dt;
+      S.bpm=Math.min(195,S.bpm+dt*2.8);
+      if(customer.waitTimer<=0){
+        customer=null;
+        triggerJumpscare('TERLALU LAMA MELAYANI DIA!',45);
+      }
+    } else {
+      // Sudah discan, keluar toko
+      customer.y+=42*dt;
+      if(customer.y>310){ customer=null; }
+    }
+  }
+
+  // Aturan #3: Jika pemain nekat masuk Lorong 3 saat lampu berkedip merah!
+  if(S.aisle3Red && P.x>365 && P.x<425 && P.y>120 && P.y<235){
+    S.aisle3Red=false;
+    triggerJumpscare('SUDAH DIBILANG JANGAN LEWAT LORONG 3!',50);
+  }
+
+  // Aturan #5: Speaker menangis tidak dimatikan
+  if(S.speakerCrying){
+    if(!S.speakerOn){
+      S.speakerCrying=false; S.anomaliesSolved++;
+      toast('Speaker dimatikan tepat waktu. Suara tangisan menghilang.');
+    } else {
+      S.bpm=Math.min(195,S.bpm+dt*3.2);
+      if(S.bpm>=175){
+        S.speakerCrying=false;
+        triggerJumpscare('SUARA TANGISANNYA MASUK KE KEPALAMU!',30);
+      }
+    }
+  }
+
+  // Aturan #8: Jika berlari saat listrik padam total!
+  if(S.powerOut && P.run && P.mv){
+    S.powerOut=false;
+    triggerJumpscare('DIA MENDENGAR LANGKAH KAKIMU DALAM GELAP!',50);
+  }
+
+  // Random micro-jumpscare jika BPM tinggi (>130)
+  anomTimer-=dt;
+  if(anomTimer<=0){
+    anomTimer=rnd(16,26);
+    if(S.bpm>135 && Math.random()<0.45){
+      triggerJumpscare('BAYANGAN MUNCUL DI DEPAN MATA!',20);
+    } else if(bloodSpots.length<4 && Math.random()<0.4){
+      bloodSpots.push({x:ri(120,410),y:ri(130,260)});
+      toast('Muncul jejak kaki basah misterius di lantai toko...');
+    }
+  }
+
+  // Detak jantung berdebar (BPM)
+  if(S.bpm>85){
+    hbTimer-=dt*(S.bpm/60);
+    if(hbTimer<=0){
+      hbTimer=1;
+      sfx('heartbeat');
+    }
+  }
+  // Pemulihan alami pelan jika kondisi aman
+  if(!customer && !S.powerOut && !S.speakerCrying && S.bpm>72){
+    S.bpm=Math.max(72,S.bpm-dt*1.8);
+  }
+  if(S.bpm>=190){
+    triggerEnding('heart');
+  }
+}
+
+/* ================= GERAKAN PEMAIN ================= */
+function movePlayer(dt){
+  let mx=joy.x, my=joy.y;
+  if(keys['w']||keys['arrowup']) my-=1;
+  if(keys['s']||keys['arrowdown']) my+=1;
+  if(keys['a']||keys['arrowleft']) mx-=1;
+  if(keys['d']||keys['arrowright']) mx+=1;
+  const mag=Math.hypot(mx,my);
+  if(mag>0.08){
+    const sp=(P.run?84:52)*Math.min(mag,1);
+    const nx=P.x+mx/mag*sp*dt, ny=P.y+my/mag*sp*dt;
+    if(!solidBox(nx,P.y)) P.x=nx;
+    if(!solidBox(P.x,ny)) P.y=ny;
+    P.dir=Math.abs(mx)>Math.abs(my)?(mx<0?'left':'right'):(my<0?'up':'down');
+    P.mv=true; P.anim+=dt*(P.run?9:6);
+    S.flashAim=Math.atan2(my,mx);
+  } else P.mv=false;
+}
+
+/* ================= AKSI KONTEKSTUAL KASIR ================= */
+function getActions(){
+  if(!S||S.demo) return null;
+  const acts=[];
+  const add=(x,y,label,fn)=>acts.push({x,y,label,fn,d:dst(P.x,P.y,x,y)});
+
+  // 1. Meja Kasir (Scan Pelanggan, Kunci Pintu Otomatis, Ambil Stok dari Laci)
+  if(dst(P.x,P.y,144,218)<34){
+    if(customer && !customer.scanned && dst(customer.x,customer.y,customer.tx,customer.ty)<14){
+      add(144,218,'Scan Barang '+customer.name,()=>openCashierModal(customer));
+    }
+    add(144,218,S.doorLocked?'Buka Kunci Pintu Depan':'Kunci Manual Pintu Depan',()=>{
+      S.doorLocked=!S.doorLocked; sfx('scan');
+      if(S.doorLocked) S.anomaliesSolved++;
+      toast(S.doorLocked?'Pintu geser minimarket TERKUNCI RAPAT.':'Kunci pintu depan dibuka.');
+    });
+    if(S.notes.length<OLD_NOTES.length && Math.random()<0.35){
+      add(144,218,'Periksa Laci Bawah Kasir',()=>{
+        const n=OLD_NOTES[S.notes.length];
+        S.notes.push(n); sfx('pickup');
+        say({name:n.nama,lines:n.teks});
+      });
+    }
+  }
+
+  // 2. Kulkas Minuman (Chiller Kanan — Aturan #4!)
+  if(dst(P.x,P.y,436,180)<30){
+    add(436,180,S.fridgeHaunted?'Buka Pintu Kulkas Berembun Darah!':'Ambil Kopi Dingin di Kulkas',()=>{
+      if(S.fridgeHaunted){
+        S.fridgeHaunted=false;
+        triggerJumpscare('WAJAH MENEMPEL DI BALIK KACA KULKAS!',50);
+      } else {
+        giveItem('kopi',1); sfx('pickup');
+        toast('Mengambil Kopi Kaleng Dingin dari chiller.');
+      }
+    });
+  }
+
+  // 3. Panel Listrik Gudang Belakang (Aturan #3)
+  if(dst(P.x,P.y,130,42)<30){
+    add(130,42,'Reset Saklar Panel Listrik',()=>{
+      sfx('flicker');
+      if(S.aisle3Red){
+        S.aisle3Red=false; S.anomaliesSolved++;
+        toast('Panel listrik di-reset! Lampu merah Lorong 3 kembali normal.');
+      } else {
+        toast('Saklar listrik aman. Dengung neon terdengar normal.');
+      }
+    });
+  }
+
+  // 4. Pintu Gudang Diketuk Dari Dalam (Aturan #6!)
+  if(S.warehouseKnock && dst(P.x,P.y,392,88)<32){
+    add(392,88,'Buka Pintu Gudang Yang Diketuk!',()=>{
+      S.warehouseKnock=false;
+      triggerJumpscare('KAMU JAGA SENDIRIAN... SIAPA YANG MENGETUK?!',55);
+    });
+  }
+
+  // 5. Restock Rak Kosong
+  for(const sh of emptyShelves){
+    if(!sh.done && dst(P.x,P.y,sh.x,sh.y)<26 && S.inv.kardus>0){
+      add(sh.x,sh.y,'Isi Ulang Rak Kosong',()=>{
+        addItem('kardus',-1); sh.done=true; sfx('pickup');
+        S.bpm=Math.max(72,S.bpm-8);
+        toast('Rak berhasil diisi ulang. Fokus bekerja membantu menenangkan pikiran (-8 BPM).');
+      });
+    }
+  }
+
+  // 6. Pel Jejak Kaki Misterius
+  for(let i=0;i<bloodSpots.length;i++){
+    const bs=bloodSpots[i];
+    if(dst(P.x,P.y,bs.x,bs.y)<24 && S.inv.pel>0){
+      add(bs.x,bs.y,'Pel Jejak Kaki Aneh',()=>{
+        bloodSpots.splice(i,1); sfx('pickup');
+        S.bpm=Math.max(72,S.bpm-10);
+        toast('Jejak kaki misterius dibersihkan (-10 BPM).');
+      });
+    }
+  }
+
+  if(!acts.length) return null;
+  acts.sort((a,b)=>a.d-b.d);
+  return acts[0];
+}
+
+function openCashierModal(cust){
+  S.paused=true;
+  $('modalBox').style.display='flex';
+  $('mbTitle').textContent='Meja Kasir — '+cust.name;
+  if(cust.type==='hoodie'){
+    $('mbBody').innerHTML=`
+      <p>Dia meletakkan sekotak <b>Susu Kemasan Expired</b> di meja kasir. Dari balik tudung hitamnya terdengar suara serak:</p>
+      <p style="color:#ff9c9c;margin:8px 0"><i>"Mas... jam berapa sekarang?"</i></p>
+      <div class="choice-row">
+        <button class="cbtn" id="ansRight">Jawab: "Jam 12 lewat." (Aturan #2)</button>
+        <button class="cbtn danger" id="ansWrong">Tatap Matanya & Sebut Jam Asli</button>
+      </div>`;
+    $('ansRight').onclick=()=>{
+      closeModal(); sfx('scan'); cust.scanned=true; S.anomaliesSolved++;
+      toast('Dia mengangguk pelan lalu pergi tanpa menoleh.');
+    };
+    $('ansWrong').onclick=()=>{
+      closeModal(); cust.scanned=true;
+      triggerJumpscare('JANGAN TATAP MATANYA!',45);
+    };
+  } else {
+    $('mbBody').innerHTML=`
+      <p>Sosok pucat setinggi 2 meter berdiri kaku tanpa berkedip. Di kakinya tidak ada bayangan sama sekali.</p>
+      <div class="choice-row">
+        <button class="cbtn" id="scanFast">Scan Cepat & Beri Struk (Aturan #7)</button>
+      </div>`;
+    $('scanFast').onclick=()=>{
+      closeModal(); sfx('scan'); cust.scanned=true; S.anomaliesSolved++;
+      toast('Bip! Struk tercetak. Sosok itu mundur perlahan ke luar pintu kaca.');
+    };
+  }
+}
+function closeModal(){ $('modalBox').style.display='none'; if(S) S.paused=false; }
+function pressAction(){ if(S&&!S.demo&&!S.paused&&CUR) CUR.fn(); }
+
+/* ================= ENDING ================= */
+function triggerEnding(type){
+  S.paused=true;
+  const el=$('ending'); el.style.display='flex';
+  if(type==='heart'){
+    sfx('jumpscare');
+    $('endTitle').textContent='GAME OVER — SERANGAN JANTUNG';
+    $('endText').textContent='Detak jantungmu menembus 190 BPM akibat teror shift malam. Kasir shift pagi menemukanmu tergeletak kaku di balik meja kasir dengan mata melotot ke arah Lorong 3.';
+  } else {
+    sfx('dingdong');
+    $('endTitle').textContent='SHIFT SELESAI — 06:00 PAGI';
+    $('endText').textContent='Matahari terbit di balik hutan. Kamu selamat melewati shift malam minimarket dengan detak jantung puncak '+Math.round(S.bpm)+' BPM. Namun saat mengecek rekaman CCTV sebelum pulang... kamu melihat dirimu sendiri berdiri di dua tempat sekaligus semalaman.';
+  }
+}
+
+/* ================= UI & KARTU MALAM ================= */
+function showDayCard(){
+  const el=$('daycard'); el.style.display='flex'; S.paused=true;
+  $('dcTitle').textContent='Shift Malam — Pukul 22:00';
+  $('dcSub').textContent='Bertahanlah hingga pukul 06:00 pagi. Patuhi 8 Aturan Shift Malam dan jaga detak jantungmu agar tidak meledak!';
+  setTimeout(()=>{ el.style.display='none'; if(S) S.paused=false; },2400);
+}
+let dlgQ=null;
+function say(o){ dlgQ={name:o.name,lines:o.lines,page:0}; S.paused=true; showDlgPage(); $('dlg').style.display='block'; }
+function showDlgPage(){ $('dlgName').textContent=dlgQ.name; $('dlgText').textContent=dlgQ.lines[dlgQ.page]; $('dlgNext').textContent=(dlgQ.page<dlgQ.lines.length-1?'Lanjut':'Tutup')+' — ketuk / [E]'; }
+function dlgAdvance(){ if(!dlgQ) return; dlgQ.page++; if(dlgQ.page>=dlgQ.lines.length){ $('dlg').style.display='none'; dlgQ=null; if(S)S.paused=false; } else showDlgPage(); }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>{ t.style.display='none'; },3300); }
+
+function giveItem(id,q=1){ S.inv[id]=(S.inv[id]||0)+q; uiDirty=true; }
+function addItem(id,n){ S.inv[id]=Math.max(0,(S.inv[id]||0)+n); uiDirty=true; }
+
+function renderHotbar(){
+  const hb=$('hotbar'); hb.innerHTML='';
+  Object.keys(S.inv).filter(id=>S.inv[id]>0&&IT[id]).forEach(id=>{
+    const d=document.createElement('div'); d.className='slot';
+    d.innerHTML=IT[id].n+'<small>x'+S.inv[id]+'</small>';
+    d.onclick=()=>{
+      if(id==='baterai'){
+        addItem(id,-1); S.bat=Math.min(S.batMax,S.bat+4); sfx('pickup');
+        toast('Baterai diganti (+4 daya senter).');
+      } else if(id==='kopi'){
+        addItem(id,-1); S.bpm=Math.max(70,S.bpm-25); sfx('pickup');
+        toast('Meneguk Kopi Dingin... napas lebih tenang (-25 BPM).');
+      } else if(id==='jimat_garam'){
+        addItem(id,-1); S.doorLocked=true; S.bpm=Math.max(70,S.bpm-15); sfx('pickup');
+        toast('Garam kasar ditaburkan di ambang pintu otomatis!');
+      } else {
+        toast(IT[id].d);
+      }
+      uiDirty=true;
+    };
+    hb.appendChild(d);
+  });
+}
+
+function renderJournal(tab){
+  ['A','B','C','D'].forEach(t=>$('tab'+t).classList.toggle('on',t===tab));
+  const b=$('jBody'); b.innerHTML='';
+  if(tab==='A'){
+    let h='<div class="rule-paper"><div style="font-weight:bold;border-bottom:1px solid #5e5134;margin-bottom:6px;padding-bottom:3px">SOP SHIFT MALAM MINIMARKET (TEMPELAN DI MEJA KASIR)</div>';
+    EIGHT_RULES.forEach(r=>{ h+=`<p style="margin-bottom:6px"><b>${r.n}. ${r.t}</b><br><span style="font-size:17px">${r.d}</span></p>`; });
+    b.innerHTML=h+'</div>';
+  } else if(tab==='B'){
+    b.innerHTML=`
+      <p><b>CAM 01 (Pintu Depan & Parkiran):</b> ${S.doorLocked?'Pintu Terkunci Manual':'Pintu Mode Otomatis (Ting-Tong)'}</p>
+      <p style="margin-top:6px"><b>CAM 02 (Lorong 3):</b> ${S.aisle3Red?'<span style="color:#ff8a8a">ANOMALI: LAMPU NEON BERKEDIP MERAH!</span>':'Normal'}</p>
+      <p style="margin-top:6px"><b>CAM 03 (Chiller Minuman):</b> ${S.fridgeHaunted?'<span style="color:#ff8a8a">ANOMALI: EMBUN MERAH & BAYANGAN DI KACA!</span>':'Normal'}</p>
+      <p style="margin-top:6px"><b>CAM 04 (Gudang Belakang):</b> ${S.warehouseKnock?'<span style="color:#ff8a8a">TERDETEKSI KETUKAN DARI DALAM GUDANG!</span>':'Kosong & Terkunci'}</p>
+    `;
+  } else if(tab==='C'){
+    if(!S.notes.length){ b.innerHTML='<p style="color:var(--lav)">Belum ada catatan kasir lama ditemukan. Periksa laci meja kasir secara berkala.</p>'; return; }
+    S.notes.forEach(n=>{
+      const d=document.createElement('div'); d.className='jitem';
+      d.innerHTML=`<div class="jt">${n.nama}</div><div class="jd">${n.teks.join(' ')}</div>`;
+      b.appendChild(d);
+    });
+  } else {
+    b.innerHTML=`
+      <p><b>Detak Jantung:</b> ${Math.round(S.bpm)} BPM (Batas Kritis: 190 BPM)</p>
+      <p><b>Anomali Berhasil Diatasi:</b> ${S.anomaliesSolved}</p>
+      <p><b>Status Listrik Toko:</b> ${S.powerOut?'PADAM TOTAL':'Menyala'}</p>
+    `;
+  }
+}
+
+/* ================= INPUT ================= */
+const keys={};
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase(); keys[k]=true;
+  if(!started) return;
+  if(k==='e'&&!e.repeat){ if(dlgQ) dlgAdvance(); else pressAction(); }
+  if(k==='shift'&&P) P.run=true;
+  if(k==='f') toggleFlash();
+  if(k==='r') toggleSpeaker();
+  if(k==='q') toggleJournal();
+  if(k==='escape'){ $('journal').style.display='none'; $('help').style.display='none'; closeModal(); if(S&&!dlgQ) S.paused=false; }
+});
+addEventListener('keyup',e=>{ const k=e.key.toLowerCase(); keys[k]=false; if(k==='shift'&&P) P.run=false; });
+
+const joyEl=$('joy'), knob=$('knob'), joy={x:0,y:0,id:null};
+function joyUpdate(e){
+  const r=joyEl.getBoundingClientRect();
+  let dx=(e.clientX-(r.left+r.width/2))/(r.width/2), dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+  const m=Math.hypot(dx,dy); if(m>1){ dx/=m; dy/=m; }
+  joy.x=dx; joy.y=dy; if(P) P.run=m>0.92;
+  knob.style.transform='translate('+(dx*34)+'px,'+(dy*34)+'px)';
+}
+joyEl.addEventListener('pointerdown',e=>{ joy.id=e.pointerId; joyUpdate(e); e.preventDefault(); });
+joyEl.addEventListener('pointermove',e=>{ if(e.pointerId===joy.id) joyUpdate(e); });
+const joyEnd=e=>{ if(e.pointerId===joy.id){ joy.id=null; joy.x=0; joy.y=0; if(P) P.run=false; knob.style.transform='translate(0,0)'; } };
+joyEl.addEventListener('pointerup',joyEnd); joyEl.addEventListener('pointercancel',joyEnd);
+
+const cvEl=$('cv');
+cvEl.addEventListener('pointermove',e=>{
+  if(!started||!S||!P) return;
+  const r=cvEl.getBoundingClientRect();
+  const wx=(e.clientX-r.left)/r.width*VW+CAM.x, wy=(e.clientY-r.top)/r.height*VH+CAM.y;
+  S.flashAim=Math.atan2(wy-P.y,wx-P.x);
+});
+$('abtn').addEventListener('pointerdown',e=>{ if(dlgQ) dlgAdvance(); else pressAction(); e.preventDefault(); });
+
+function toggleFlash(){ if(!S||S.demo) return; if(S.bat<=0){ toast('Baterai senter habis!'); return; } S.flashOn=!S.flashOn; sfx('scan'); }
+function toggleSpeaker(){ if(!S||S.demo) return; S.speakerOn=!S.speakerOn; sfx('scan'); toast(S.speakerOn?'Speaker Toko: ON':'Speaker Toko: OFF'); }
+function toggleJournal(){ const j=$('journal'); if(j.style.display==='flex'){ j.style.display='none'; if(S)S.paused=false; } else if(S){ S.paused=true; j.style.display='flex'; renderJournal('A'); } }
+
+$('btnFlash').onclick=toggleFlash;
+$('btnRadio').onclick=toggleSpeaker;
+$('btnJournal').onclick=toggleJournal;
+$('btnMute').onclick=()=>{ AU.muted=!AU.muted; if(AU.mg) AU.mg.gain.value=AU.muted?0:0.65; $('btnMute').textContent=AU.muted?'Suara: OFF':'Suara: ON'; };
+$('dlg').onclick=dlgAdvance;
+$('jClose').onclick=()=>{ $('journal').style.display='none'; if(S) S.paused=false; };
+$('mbClose').onclick=closeModal;
+['A','B','C','D'].forEach(t=>{ $('tab'+t).onclick=()=>renderJournal(t); });
+$('hClose').onclick=()=>{ $('help').style.display='none'; };
+$('btnHelp').onclick=()=>{ $('help').style.display='flex'; };
+$('btnStart').onclick=()=>{ auInit(); started=true; $('title').style.display='none'; newGame(); sfx('dingdong'); };
+
+$('hBody').innerHTML=
+ '<p><b style="color:var(--gold)">Cara Bermain Shift Malam Minimarket</b></p>'+
+ '<p>• Bertahan hidup dari pukul <b>22:00 hingga 06:00 pagi</b>.</p>'+
+ '<p>• Baca <b>8 Aturan Shift</b> di tombol <b>SOP & CCTV</b>. Melanggar aturan akan memicu <b>JUMPSCARE</b> yang membuat detak jantungmu (BPM) melonjak drastis!</p>'+
+ '<p>• Jika BPM mencapai <b>190</b>, karaktermu akan terkena serangan jantung.</p>'+
+ '<p>• Minum <b>Kopi Kaleng</b> dari hotbar atau kulkas untuk menurunkan BPM, dan ganti baterai senter jika lampu padam.</p>';
+
+/* ================= RENDER MINIMARKET & PENCAHAYAAN ================= */
+const ctx=cvEl.getContext('2d'); ctx.imageSmoothingEnabled=false;
+const LC=document.createElement('canvas'); LC.width=VW; LC.height=VH;
+const lctx=LC.getContext('2d');
+
+function render(){
+  if(!S) return;
+  if(!S.demo){
+    CAM.x=lerp(CAM.x,clamp(P.x-VW/2,0,WW-VW),0.14);
+    CAM.y=lerp(CAM.y,clamp(P.y-VH/2,0,WH-VH),0.14);
+  } else {
+    CAM.x=80+Math.sin(perf*0.3)*40; CAM.y=60;
+  }
+  const sx=jsShake>0?ri(-5,5):0, sy=jsShake>0?ri(-5,5):0;
+  const cx=Math.round(CAM.x)+sx, cy=Math.round(CAM.y)+sy;
+
+  ctx.fillStyle='#05070b'; ctx.fillRect(0,0,VW,VH);
+
+  // Gambar Lantai & Dinding Toko
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    const v=W.t[y*GW+x], px=x*TILE-cx, py=y*TILE-cy;
+    if(px<-16||py<-16||px>VW||py>VH) continue;
+    if(v===0){ ctx.fillStyle=C.asphalt; ctx.fillRect(px,py,TILE,TILE); if(y===22&&x%3===0){ ctx.fillStyle=C.roadLine; ctx.fillRect(px+2,py+7,10,2); } }
+    else if(v===1){ ctx.fillStyle=((x+y)%2)?C.tile1:C.tile2; ctx.fillRect(px,py,TILE,TILE); }
+    else if(v===2){ ctx.fillStyle=C.wall; ctx.fillRect(px,py,TILE,TILE); ctx.fillStyle=C.wallTop; ctx.fillRect(px,py,TILE,4); }
+    else if(v===3){ ctx.fillStyle=C.glassDark; ctx.fillRect(px,py,TILE,TILE); ctx.fillStyle=C.glass; ctx.fillRect(px+1,py+2,TILE-2,TILE-4); }
+    else if(v===4){
+      ctx.fillStyle=S.doorLocked?'#3f151b':'#0f292e'; ctx.fillRect(px,py,TILE,TILE);
+      ctx.fillStyle=S.doorLocked?'#ef4444':'#10b981'; ctx.fillRect(px+2,py+7,TILE-4,2);
+    }
+    else if(v===5){ ctx.fillStyle='#131822'; ctx.fillRect(px,py,TILE,TILE); }
+  }
+
+  // Jejak kaki misterius di lantai
+  for(const bs of bloodSpots){
+    ctx.fillStyle='rgba(153,27,27,0.75)';
+    ctx.fillRect(bs.x-cx-3,bs.y-cy-2,3,5);
+    ctx.fillRect(bs.x-cx+2,bs.y-cy+1,3,5);
+  }
+
+  // Meja Kasir
+  R(ctx,112-cx,224-cy,64,32,C.counter);
+  R(ctx,112-cx,224-cy,64,6,C.counterTop);
+  R(ctx,124-cx,218-cy,14,10,'#0f172a'); // Mesin kasir
+  R(ctx,126-cx,220-cy,10,5,'#38bdf8'); // Layar monitor kasir
+
+  // 3 Lorong Rak Barang
+  const drawShelf=(x0,y0,isAisle3)=>{
+    R(ctx,x0-cx,y0-cy,32,112,C.shelf);
+    for(let ry=0;ry<108;ry+=14){
+      R(ctx,x0+2-cx,y0+2+ry-cy,28,4,isAisle3&&S.aisle3Red?'#ef4444':'#64748b');
+      R(ctx,x0+4-cx,y0+7+ry-cy,6,5,'#f59e0b');
+      R(ctx,x0+13-cx,y0+7+ry-cy,6,5,'#10b981');
+      R(ctx,x0+21-cx,y0+7+ry-cy,6,5,'#3b82f6');
+    }
+  };
+  drawShelf(224,128,false);
+  drawShelf(304,128,false);
+  drawShelf(384,128,true); // Lorong 3 Berhantu
+
+  // Kulkas Chiller Kanan
+  R(ctx,448-cx,112-cy,16,144,S.fridgeHaunted?C.fridgeDead:C.fridge);
+  R(ctx,450-cx,116-cy,10,136,S.fridgeHaunted?'#7f1d1d':C.fridgeGlow);
+
+  // Panel Listrik Gudang
+  R(ctx,120-cx,18-cy,20,16,'#334155');
+  R(ctx,124-cx,22-cy,12,8,S.aisle3Red?'#ef4444':'#10b981');
+
+  // Pelanggan Misterius
+  if(customer){
+    const spr=SPR.cust[customer.type]||SPR.cust.pale;
+    ctx.drawImage(spr,Math.round(customer.x-7)-cx,Math.round(customer.y-16)-cy);
+  }
+
+  // Pemain (Kasir)
+  if(!S.demo){
+    const img=SPR.player[P.dir][P.mv?(Math.floor(P.anim)%2):0];
+    ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(P.x-cx,P.y-cy+1,6,2,0,0,7); ctx.fill();
+    ctx.drawImage(img,Math.round(P.x-6)-cx,Math.round(P.y-15)-cy);
+  }
+
+  // Pencahayaan Neon Toko & Senter Kasir
+  lctx.globalCompositeOperation='source-over';
+  lctx.clearRect(0,0,VW,VH);
+  lctx.fillStyle=S.powerOut?'rgba(2,4,8,0.95)':'rgba(4,7,14,0.78)';
+  lctx.fillRect(0,0,VW,VH);
+  lctx.globalCompositeOperation='destination-out';
+
+  const cut=(x,y,r,a)=>{ const g=lctx.createRadialGradient(x-cx,y-cy,0,x-cx,y-cy,r); g.addColorStop(0,'rgba(0,0,0,'+a+')'); g.addColorStop(1,'rgba(0,0,0,0)'); lctx.fillStyle=g; lctx.beginPath(); lctx.arc(x-cx,y-cy,r,0,7); lctx.fill(); };
+
+  if(!S.powerOut){
+    // Lampu neon area kasir & lorong 1-2
+    cut(150,210,85,0.92);
+    cut(250,180,80,0.85);
+    cut(330,180,75,0.8);
+    // Lampu lorong 3 berkedip jika anomali aktif
+    if(!S.aisle3Red || Math.floor(perf*14)%2===0) cut(410,180,70,0.75);
+  }
+
+  // Cahaya Senter Kasir
+  if(S.flashOn && S.bat>0 && !S.demo){
+    cut(P.x,P.y-6,32,0.8);
+    const g2=lctx.createRadialGradient(P.x-cx,P.y-6-cy,0,P.x-cx,P.y-6-cy,135);
+    g2.addColorStop(0,'rgba(0,0,0,0.98)'); g2.addColorStop(1,'rgba(0,0,0,0)');
+    lctx.fillStyle=g2;
+    lctx.beginPath(); lctx.moveTo(P.x-cx,P.y-6-cy);
+    lctx.arc(P.x-cx,P.y-6-cy,135,S.flashAim-0.36,S.flashAim+0.36);
+    lctx.closePath(); lctx.fill();
+  }
+
+  lctx.globalCompositeOperation='source-over';
+  ctx.drawImage(LC,0,0);
+
+  // Tint merah jika Lorong 3 Anomali aktif
+  if(S.aisle3Red && !S.powerOut){
+    ctx.fillStyle='rgba(220,38,38,'+(0.12+0.08*Math.sin(perf*12)).toFixed(2)+')';
+    ctx.fillRect(0,0,VW,VH);
+  }
+}
+
+/* ================= LOOP UTAMA ================= */
+let batAcc=0, uiAcc=0;
+function update(dt){
+  updateTime(dt);
+  movePlayer(dt);
+  updateHorrorEvents(dt);
+
+  if(S.flashOn && S.bat>0){
+    batAcc+=dt/26;
+    if(batAcc>=1){
+      batAcc-=1; S.bat--;
+      if(S.bat<=0){ S.bat=0; S.flashOn=false; toast('Baterai senter habis! Ganti baterai di hotbar.'); }
+    }
+  }
+}
+
+function uiTick(dt){
+  if(!S) return;
+  uiAcc+=dt;
+  if(uiAcc<0.14&&!uiDirty) return;
+  uiAcc=0;
+
+  const hh=Math.floor(S.tmin/60)%24, mm=Math.floor(S.tmin%60);
+  $('timeChip').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  $('wxChip').textContent=S.powerOut?'LISTRIK PADAM':'Hujan Luar';
+
+  const taskEl=$('taskChip');
+  if(S.aisle3Red){ taskEl.textContent='BAHAYA: RESET PANEL GUDANG!'; taskEl.classList.add('danger'); }
+  else if(S.speakerCrying){ taskEl.textContent='BAHAYA: MATIKAN SPEAKER!'; taskEl.classList.add('danger'); }
+  else if(customer){ taskEl.textContent='LAYANI PELANGGAN DI KASIR!'; taskEl.classList.add('danger'); }
+  else { taskEl.classList.remove('danger'); taskEl.textContent='Tugas: Jaga Kasir & Patroli Rak'; }
+
+  const bp=$('batPips');
+  if(bp.childElementCount!==S.batMax){ bp.innerHTML=''; for(let i=0;i<S.batMax;i++){ const d=document.createElement('div'); d.className='pip'; bp.appendChild(d); } }
+  for(let i=0;i<bp.childElementCount;i++) bp.children[i].className='pip'+(i<S.bat?' on':'');
+
+  const bpmEl=$('bpmChip');
+  bpmEl.textContent='Detak Jantung: '+Math.round(S.bpm)+' BPM';
+  bpmEl.classList.toggle('danger',S.bpm>=125);
+
+  $('anomChip').textContent='Anomali Diatasi: '+S.anomaliesSolved;
+
+  CUR=(started&&!S.demo&&!S.paused)?getActions():null;
+  const isTouch=('ontouchstart' in window)||innerWidth<780;
+  const ab=$('abtn');
+  ab.style.display=(CUR&&isTouch)?'flex':'none';
+  if(CUR&&isTouch) ab.textContent=CUR.label;
+  $('hint').textContent=(CUR&&!isTouch)?'[E] '+CUR.label:'';
+
+  $('btnFlash').style.display=started?'block':'none';
+  $('btnFlash').textContent=S.flashOn?'Senter: ON':'Senter: OFF';
+  $('btnRadio').textContent=S.speakerOn?'Speaker: ON':'Speaker: OFF';
+  $('btnRadio').classList.toggle('on',S.speakerCrying && S.speakerOn);
+  $('joy').style.display=(isTouch&&started)?'block':'none';
+
+  if(uiDirty){ renderHotbar(); uiDirty=false; }
+}
+
+let last=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt=Math.min(0.05,((ts-last)||16)/1000); last=ts;
+  perf+=dt;
+
+  if(jsTimer>0){
+    jsTimer-=dt;
+    drawJumpscareFace('horror',perf);
+    if(jsTimer<=0){ $('jsOverlay').style.display='none'; }
+  }
+  if(jsShake>0) jsShake=Math.max(0,jsShake-dt);
+
+  if(S&&!S.paused && started) update(dt);
+  render();
+  uiTick(dt);
+}
+
+function fit(){
+  const s=Math.min(innerWidth/VW,innerHeight/VH);
+  cvEl.style.width=Math.floor(VW*s)+'px';
+  cvEl.style.height=Math.floor(VH*s)+'px';
+}
+addEventListener('resize',fit); fit();
+buildAllSprites();
+genStore();
+startDemo();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
